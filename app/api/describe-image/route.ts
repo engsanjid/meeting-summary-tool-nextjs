@@ -5,7 +5,9 @@ export const maxDuration = 60;
 
 // Vision model on Groq (image understanding). If it fails, the client
 // falls back to a manual note — never block the meeting on this.
-const MODEL = "meta-llama/llama-4-scout-17b-16e-instruct";
+// Groq retired meta-llama/llama-4-scout-17b-16e-instruct on 17 Jul 2026 (404) —
+// Groq's current vision model is qwen/qwen3.8-27b (multimodal, text + image).
+const MODEL = "qwen/qwen3.8-27b";
 
 export async function POST(req: NextRequest) {
   try {

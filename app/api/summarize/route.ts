@@ -4,7 +4,9 @@ import type { Summary } from "@/app/lib/types";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const MODEL = "llama-3.3-70b-versatile";
+// Groq retired llama-3.3-70b-versatile for free/developer accounts on 16 Aug 2026 (404) —
+// its official replacement is openai/gpt-oss-120b, which supports json_object mode.
+const MODEL = "openai/gpt-oss-120b";
 
 function fallbackSummary(raw: string): Summary {
   return {
